@@ -1,0 +1,211 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #2b2e4a, #904e95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: #eee;
+  overflow: hidden;
+}
+
+/* Title */
+.title {
+  font-weight: 700;
+  font-size: 2.5rem;
+  color: #f0c987;
+  margin-bottom: 40px;
+  text-shadow: 0 0 10px #f0c987a0;
+  letter-spacing: 0.1em;
+}
+
+/* Glassmorphism card */
+.card {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 25px;
+  padding: 40px 35px;
+  width: 400px;
+  max-width: 90vw;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Search */
+.search {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 14px 20px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.2);
+  transition: background 0.3s ease;
+}
+
+.search input::placeholder {
+  color: #ddd;
+}
+
+.search input:focus {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.search button {
+  background: #f0c987;
+  border: none;
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 6px 15px #f0c987aa;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.search button:hover {
+  background: #d9a441;
+  transform: scale(1.1);
+}
+
+.search button img {
+  width: 24px;
+  filter: drop-shadow(0 0 1px #a57c00);
+}
+
+/* Error message */
+.error {
+  color: #ff6b6b;
+  font-weight: 600;
+  margin-bottom: 20px;
+  display: none;
+  font-size: 1.1rem;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+/* Weather container */
+.weather {
+  background: linear-gradient(145deg, #6c63ff, #a285ff);
+  padding: 30px 25px 40px;
+  border-radius: 25px;
+  box-shadow: 0 10px 20px rgba(108, 99, 255, 0.6);
+  display: none;
+  animation: slideUpFadeIn 1s ease forwards;
+  color: #fff;
+}
+
+/* Weather icon */
+.weather-icon {
+  height: 140px;
+  width: 140px;
+  border-radius: 50%;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  margin-bottom: 15px;
+  object-fit: contain;
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Temperature & city */
+.temp {
+  font-size: 5rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+  letter-spacing: 0.03em;
+  text-shadow: 0 0 15px #fff;
+}
+
+.city {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 8px #d1c4ff;
+}
+
+/* Details row */
+.details {
+  display: flex;
+  justify-content: space-around;
+  gap: 40px;
+  font-weight: 500;
+  font-size: 1.4rem;
+}
+
+.col {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+}
+
+.col img {
+  width: 50px;
+  height: 50px;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  object-fit: contain;
+}
+
+.humidity,
+.wind {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 0 6px #fff;
+}
+
+/* Animations */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUpFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
